@@ -527,15 +527,16 @@ struct CodexModelsAnalyticsTests {
     }
 
     @Test
-    func `comparison handles decimal precision and invalid inputs safely`() {
-        let equalDecimal = CodexModelsComparison.make(
-            current: Decimal(string: "0.3")!,
-            previous: Decimal(string: "0.1")! + Decimal(string: "0.2")!)
+    func `comparison handles decimal precision and invalid inputs safely`() throws {
+        let tenth = try #require(Decimal(string: "0.1"))
+        let fifth = try #require(Decimal(string: "0.2"))
+        let threeTenths = try #require(Decimal(string: "0.3"))
+        let equalDecimal = CodexModelsComparison.make(current: threeTenths, previous: tenth + fifth)
         #expect(equalDecimal == .unchanged)
 
-        let percentDecimal = CodexModelsComparison.make(
-            current: Decimal(string: "1.50")!,
-            previous: Decimal(string: "1.00")!)
+        let current = try #require(Decimal(string: "1.50"))
+        let previous = try #require(Decimal(string: "1.00"))
+        let percentDecimal = CodexModelsComparison.make(current: current, previous: previous)
         #expect(percentDecimal == .percent(0.5))
 
         #expect(CodexModelsComparison.make(current: Double.nan, previous: Double(10)) == .unavailable)
