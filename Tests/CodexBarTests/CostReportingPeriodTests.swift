@@ -228,7 +228,10 @@ struct CostReportingPeriodTests {
             suiteName: "CostReportingPeriodTests-settings-refresh",
             userDefaults: InMemoryUserDefaults())
         settings.costUsageEnabled = true
-        settings.setProviderEnabled(provider: .claude, metadata: ProviderDescriptorRegistry.descriptor(for: .claude).metadata, enabled: true)
+        settings.setProviderEnabled(
+            provider: .claude,
+            metadata: ProviderDescriptorRegistry.descriptor(for: .claude).metadata,
+            enabled: true)
         let store = UsageStore(
             fetcher: UsageFetcher(),
             browserDetection: BrowserDetection(cacheTTL: 0),
