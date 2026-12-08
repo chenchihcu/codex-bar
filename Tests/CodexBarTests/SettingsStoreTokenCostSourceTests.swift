@@ -83,4 +83,26 @@ struct SettingsStoreTokenCostSourceTests {
             fileManager: fileManager,
             homeDirectory: ompHome))
     }
+
+    @Test
+    func `token cost source detection includes antigravity conversation stores`() throws {
+        let fileManager = FileManager.default
+        let agHome = fileManager.temporaryDirectory.appendingPathComponent(
+            "antigravity-token-cost-\(UUID().uuidString)",
+            isDirectory: true)
+        let conversations = agHome
+            .appendingPathComponent(".gemini", isDirectory: true)
+            .appendingPathComponent("antigravity", isDirectory: true)
+            .appendingPathComponent("conversations", isDirectory: true)
+        try fileManager.createDirectory(at: conversations, withIntermediateDirectories: true)
+        fileManager.createFile(
+            atPath: conversations.appendingPathComponent("session.db").path,
+            contents: Data())
+        defer { try? fileManager.removeItem(at: agHome) }
+
+        #expect(SettingsStore.hasAnyTokenCostUsageSources(
+            env: ["HOME": agHome.path],
+            fileManager: fileManager,
+            homeDirectory: agHome))
+    }
 }

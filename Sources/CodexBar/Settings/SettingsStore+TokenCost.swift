@@ -44,7 +44,7 @@ extension SettingsStore {
         workingDirectory: URL? = nil,
         processContexts: [PiSessionProcessContext] = []) -> Bool
     {
-        // Provider-specific by design: Codex, Claude, and Pi-family stores can auto-enable token cost.
+        // Provider-specific by design: Codex, Claude, Pi-family, and Antigravity stores can auto-enable token cost.
         let home = homeDirectory ?? fileManager.homeDirectoryForCurrentUser
 
         func hasAnyJsonl(in root: URL) -> Bool {
@@ -106,6 +106,10 @@ extension SettingsStore {
             fileManager: fileManager,
             workingDirectory: workingDirectory)
 
-        return claudeRoots.contains(where: hasAnyJsonl(in:))
+        if claudeRoots.contains(where: hasAnyJsonl(in:)) {
+            return true
+        }
+
+        return AntigravityOfflineStore.hasOfflineData(home: home, env: env, fileManager: fileManager)
     }
 }
